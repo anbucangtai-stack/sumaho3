@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#176b5b">
+<title>ゆっくりスマホ教室</title>
+<style>
+:root{--green:#176b5b;--green2:#e8f5ef;--cream:#fffaf0;--ink:#24332f;--muted:#586a64;--orange:#f3a640;--line:#d9e5df}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;font-size:19px;line-height:1.75}
+button,input{font:inherit}header{background:var(--green);color:white;padding:18px max(18px,calc((100% - 1040px)/2))}.brand{font-size:1.45rem;font-weight:800}header p{margin:2px 0 0;font-size:.95rem}
+main{max-width:1040px;margin:auto;padding:22px 18px 70px}.hero{background:#e8f5ef;border:2px solid #cce5d9;border-radius:24px;padding:26px;margin-bottom:22px}.hero h1{font-size:clamp(1.7rem,4vw,2.4rem);line-height:1.35;margin:0 0 10px;color:#145747}.hero p{margin:0}
+.section-title{font-size:1.5rem;margin:28px 0 14px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:14px}.card{background:white;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 3px 12px #1b4b3a0a}.lesson-card{display:flex;flex-direction:column;min-height:210px}.lesson-icon{font-size:2rem}.lesson-card h3{font-size:1.2rem;margin:5px 0}.lesson-card p{font-size:.95rem;color:var(--muted);margin:0 0 14px;flex:1}
+button,.button{border:0;border-radius:13px;background:var(--green);color:white;padding:12px 18px;min-height:52px;font-weight:750;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}button.secondary,.button.secondary{background:#edf4f0;color:#174e40;border:1px solid #c9ddd3}button.orange{background:#a85c00}button:focus-visible,a:focus-visible,input:focus-visible{outline:4px solid #ffbf57;outline-offset:3px}
+.lesson{display:none}.lesson.active{display:block}.lesson-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}.lesson-head h2{margin:0;font-size:1.55rem}.step{background:#fff0d6;color:#744600;border-radius:99px;padding:4px 12px;font-size:.9rem;font-weight:700}
+.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:22px;margin:14px 0}.panel h3{margin:0 0 8px;font-size:1.2rem}.tip{background:#fff5df;border-left:6px solid var(--orange);padding:12px 16px;border-radius:8px;margin:14px 0}.good{background:#e8f5ef;border-left:6px solid var(--green);padding:12px 16px;border-radius:8px;margin:14px 0}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.big{font-size:1.15rem}.choice-list{display:grid;gap:10px;margin:14px 0}.choice{background:#f5f8f6;color:var(--ink);border:2px solid var(--line);justify-content:flex-start;text-align:left;width:100%;min-height:58px}.choice.selected{border-color:var(--green);background:var(--green2)}.feedback{font-weight:700;margin-top:12px;min-height:1.5em}
+input{width:100%;padding:13px;border:2px solid #b9ccc2;border-radius:12px;background:white}.fake-mail{border:2px solid #d8d8d8;border-radius:14px;overflow:hidden;margin:12px 0;background:white}.fake-mail div{padding:10px 14px;border-bottom:1px solid #eee}.fake-mail div:last-child{border:0}
+.ad-example{border:2px solid #e1d4b9;background:#fffdf7;border-radius:14px;padding:16px;margin:12px 0}.ad-label{display:inline-block;background:#fff0d6;color:#754800;border-radius:6px;padding:2px 8px;font-size:.85rem;font-weight:800}.progress{height:12px;background:#dce8e1;border-radius:99px;overflow:hidden;margin:10px 0 18px}.progress span{display:block;height:100%;background:#2e8a70;width:0;transition:width .2s}
+.store-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.store-link{min-height:90px;justify-content:flex-start;text-align:left;padding:16px}.store-link span{display:block;font-size:.9rem;font-weight:500;opacity:.9}.store-icon{font-size:2rem}
+.shop{border:2px solid #d6e1db;border-radius:16px;padding:16px;background:#fff;max-width:430px}.shop .product{font-size:3.6rem;text-align:center;background:#f1f6f2;border-radius:12px}.shop .price{font-size:1.5rem;font-weight:800;color:#a24f00}.shop button{width:100%;margin-top:8px}
+footer{text-align:center;color:var(--muted);font-size:.9rem;margin-top:35px}a{color:#145747}@media(max-width:600px){body{font-size:18px}main{padding:14px 12px 50px}.hero,.panel{padding:18px}.actions button,.actions .button{flex:1}}
+</style>
+</head>
+<body>
+<header><div class="brand">🌷 ゆっくりスマホ教室</div><p>あせらず、ひとつずつ。自分のペースで練習しましょう。</p></header>
+<main>
+<section id="home">
+ <div class="hero"><h1>スマホを、もっと安心・便利に。</h1><p>説明を読んだら、画面の中で実際に練習できます。間違えても大丈夫。何度でもやり直せます。</p></div>
+ <div class="card"><strong>学習の進み具合</strong><div class="progress"><span id="progressBar"></span></div><div id="progressText">0 / 5 レッスン完了</div></div>
+ <h2 class="section-title">学びたい内容を選んでください</h2>
+ <div class="cards">
+  <article class="card lesson-card"><div class="lesson-icon">⚙️</div><h3>1. スマホの基本・設定</h3><p>文字の大きさや音量など、使いやすい設定を練習します。</p><button onclick="openLesson('basic')">このレッスンを始める</button></article>
+  <article class="card lesson-card"><div class="lesson-icon">🔐</div><h3>2. パスワードの管理</h3><p>安全なパスワードの考え方と、管理の注意点を学びます。</p><button onclick="openLesson('password')">このレッスンを始める</button></article>
+  <article class="card lesson-card"><div class="lesson-icon">✉️</div><h3>3. 詐欺メール・怪しい広告</h3><p>あやしいメールや広告の特徴を、問題形式で見分けます。</p><button onclick="openLesson('scam')">このレッスンを始める</button></article>
+  <article class="card lesson-card"><div class="lesson-icon">🔎</div><h3>4. インターネットで調べる</h3><p>言葉を入力して、実際の検索サイトで調べる練習をします。</p><button onclick="openLesson('search')">このレッスンを始める</button></article>
+  <article class="card lesson-card"><div class="lesson-icon">📲</div><h3>5. アプリストア・ネットショッピング</h3><p>アプリストアを開く方法と、安全なお買い物の確認方法を学びます。</p><button onclick="openLesson('apps')">このレッスンを始める</button></article>
+ </div>
+</section>
+<section class="lesson" id="basic">
+ <div class="lesson-head"><span class="step">レッスン 1</span><h2>スマホの基本・設定</h2></div>
+ <div class="panel"><h3>文字を大きくするには？</h3><p>文字が小さくて読みづらいときは、スマホの「設定」から文字の大きさを変えられます。</p><ol><li>「設定」アプリを開きます。</li><li>「画面表示」や「ディスプレイ」を選びます。</li><li>「文字サイズ」を選び、読みやすい大きさにします。</li></ol><div class="tip">機種によって項目の名前や場所は少し違います。見つからないときは、家族や教室のスタッフに聞いてみましょう。</div></div>
+ <div class="panel"><h3>練習：文字サイズを選んでみましょう</h3><p>下のボタンを押すと、見本の文字が変わります。</p><div class="actions"><button class="secondary" onclick="setSampleSize(20)">小さめ</button><button onclick="setSampleSize(26)">ふつう</button><button class="orange" onclick="setSampleSize(34)">大きめ</button></div><p id="sampleText" class="big">これは文字の大きさの見本です。</p><div class="feedback" id="basicFeedback" aria-live="polite"></div></div>
+ <div class="actions"><button onclick="complete('basic')">このレッスンを完了</button><button class="secondary" onclick="goHome()">ホームへ戻る</button></div>
+</section>
+<section class="lesson" id="password">
+ <div class="lesson-head"><span class="step">レッスン 2</span><h2>パスワードの管理</h2></div>
+ <div class="panel"><h3>パスワードは「家の鍵」と同じ</h3><p>パスワードは、スマホやインターネット上の大切な情報を守るための合言葉です。</p><ul><li>名前や誕生日だけなど、他人に推測されやすいものは避けましょう。</li><li>サービスごとに違うパスワードを使いましょう。</li><li>他人に教えたり、メールやメッセージで送ったりしないようにしましょう。</li><li>紙に書く場合は、他人の目に触れない安全な場所に保管しましょう。</li></ul><div class="tip">この練習には、本物のパスワードを入力しないでください。</div></div>
+ <div class="panel"><h3>練習：どちらが安全な考え方？</h3><p>パスワードの扱い方として、よいものを選んでください。</p><div class="choice-list"><button class="choice" onclick="answer('pw',false,this)">すべてのサービスで同じパスワードを使う</button><button class="choice" onclick="answer('pw',true,this)">サービスごとに違うものを使い、他人に教えない</button><button class="choice" onclick="answer('pw',false,this)">誕生日をそのままパスワードにする</button></div><div id="pwFeedback" class="feedback" aria-live="polite"></div></div>
+ <div class="actions"><button onclick="complete('password')">このレッスンを完了</button><button class="secondary" onclick="goHome()">ホームへ戻る</button></div>
+</section>
+<section class="lesson" id="scam">
+ <div class="lesson-head"><span class="step">レッスン 3</span><h2>詐欺メール・怪しい広告</h2></div>
+ <div class="panel"><h3>あわてて押さないことが大切</h3><p>「料金が未納です」「今すぐ確認してください」など、不安をあおってリンクを押させようとするメールや広告には注意しましょう。</p><ul><li>知らない相手からのリンクや広告は、すぐに開かない。</li><li>個人情報や暗証番号を入力しない。</li><li>公式アプリや公式サイトを自分で開いて確認する。</li><li>「必ず当たる」「無料で高額商品」など、うますぎる話を疑う。</li><li>迷ったら、家族や教室のスタッフなどに相談する。</li></ul></div>
+ <div class="panel"><h3>練習①：このメール、どうする？</h3><div class="fake-mail"><div><strong>差出人：</strong>お知らせ窓口（見知らぬアドレス）</div><div><strong>件名：</strong>【重要】本日中に確認してください</div><div>お客様のアカウントに問題が見つかりました。利用を続けるには、下のリンクからすぐに情報を確認してください。</div><div style="color:#176b5b;text-decoration:underline">確認はこちら（練習用・押さないでください）</div></div><p>このメールを受け取ったら、最初にどうしますか？</p><div class="choice-list"><button class="choice" onclick="answer('scam',false,this)">急いでリンクを押す</button><button class="choice" onclick="answer('scam',true,this)">リンクを押さず、公式の窓口から確認する</button><button class="choice" onclick="answer('scam',false,this)">返信してパスワードを伝える</button></div><div id="scamFeedback" class="feedback" aria-live="polite"></div></div>
+ <div class="panel"><h3>練習②：この広告は安全そう？</h3><div class="ad-example"><span class="ad-label">広告</span><h3>おめでとうございます！</h3><p>あなたが特別に選ばれました。今すぐボタンを押すと、高級商品が無料でもらえます！</p><button class="orange" disabled>今すぐ受け取る（練習用）</button></div><p>この広告を見たとき、どうするのがよいでしょう？</p><div class="choice-list"><button class="choice" onclick="answer('ad',false,this)">無料なので、すぐに押して個人情報を入力する</button><button class="choice" onclick="answer('ad',true,this)">うますぎる話を疑い、押さずに閉じる</button><button class="choice" onclick="answer('ad',false,this)">表示された電話番号にすぐ電話する</button></div><div id="adFeedback" class="feedback" aria-live="polite"></div></div>
+ <div class="actions"><button onclick="complete('scam')">このレッスンを完了</button><button class="secondary" onclick="goHome()">ホームへ戻る</button></div>
+</section>
+<section class="lesson" id="search">
+ <div class="lesson-head"><span class="step">レッスン 4</span><h2>インターネットで調べる</h2></div>
+ <div class="panel"><h3>知りたいことを検索してみましょう</h3><p>検索欄に言葉を入力して「検索する」を押すと、実際の検索サイトが新しい画面で開きます。</p><form onsubmit="doSearch(event)" class="actions"><input id="searchTerm" aria-label="検索したい言葉" placeholder="例：宇部市 図書館"><button type="submit">検索する</button></form><div class="tip">住所や電話番号など、個人情報は検索欄に入力しないようにしましょう。</div></div>
+ <div class="panel"><h3>検索するときのコツ</h3><ul><li>知りたいことを短い言葉で入力する。</li><li>地域を入れると、近くの情報を探しやすくなる。</li><li>検索結果の「広告」表示に気をつける。</li><li>公式サイトかどうか、サイト名や内容を確認する。</li></ul></div>
+ <div class="actions"><button onclick="complete('search')">このレッスンを完了</button><button class="secondary" onclick="goHome()">ホームへ戻る</button></div>
+</section>
+<section class="lesson" id="apps">
+ <div class="lesson-head"><span class="step">レッスン 5</span><h2>アプリストア・ネットショッピング</h2></div>
+ <div class="panel"><h3>アプリストアを開いてみましょう</h3><p>アプリストアでは、スマホで使うアプリを探したり、入れたりできます。お使いのスマホに合ったストアを選んでください。</p>
+ <div class="store-links">
+  <a class="button store-link" href="https://www.apple.com/app-store/" target="_blank" rel="noopener"><span class="store-icon"></span><span><strong>App Storeを開く</strong><span>iPhone・iPadをお使いの方</span></span></a>
+  <a class="button store-link" href="https://play.google.com/store" target="_blank" rel="noopener"><span class="store-icon">▶</span><span><strong>Google Playを開く</strong><span>Androidスマホをお使いの方</span></span></a>
+ </div>
+ <div class="tip">スマホでは、上のボタンを押すと対応するアプリストアのページが開きます。機種によっては、ブラウザーで開いたあと「アプリで開く」と表示されることがあります。アプリを入れるときは、アプリ名・提供元・必要な権限を確認しましょう。</div></div>
+ <div class="panel"><h3>練習：ネットショッピングの画面</h3><p>これは操作練習用の架空のお店です。本当のお金はかかりません。</p><div class="shop"><div class="product">🍵</div><h3>練習用 湯のみ</h3><p>毎日使えるシンプルな湯のみ（架空の商品）</p><div class="price">1,200円</div><p>送料：300円　合計：1,500円</p><button onclick="showCart()">カートに入れる（練習）</button><div id="cartFeedback" class="feedback" aria-live="polite"></div></div><p>注文する前には、商品名・数量・合計金額・送料・届け先を必ず確認します。内容に納得できないときは、注文確定ボタンを押さずに戻りましょう。</p></div>
+ <div class="actions"><button onclick="complete('apps')">このレッスンを完了</button><button class="secondary" onclick="goHome()">ホームへ戻る</button></div>
+</section>
+<footer>ゆっくりで大丈夫です。わからないときは、近くの人と一緒に確認しましょう。</footer>
+</main>
+<script>
+const done=new Set();
+function openLesson(id){document.getElementById('home').style.display='none';document.querySelectorAll('.lesson').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0)}
+function goHome(){document.querySelectorAll('.lesson').forEach(x=>x.classList.remove('active'));document.getElementById('home').style.display='block';window.scrollTo(0,0)}
+function complete(id){done.add(id);updateProgress();goHome()}
+function updateProgress(){document.getElementById('progressBar').style.width=(done.size/5*100)+'%';document.getElementById('progressText').textContent=done.size+' / 5 レッスン完了'}
+function setSampleSize(n){document.getElementById('sampleText').style.fontSize=n+'px';document.getElementById('basicFeedback').textContent='文字の大きさを変更しました。読みやすい大きさを選びましょう。'}
+function answer(type,correct,button){const parent=button.parentElement;parent.querySelectorAll('button').forEach(b=>b.classList.remove('selected'));button.classList.add('selected');const el=document.getElementById(type+'Feedback');el.textContent=correct?'正解です！その方法が安心です。':'もう一度考えてみましょう。あわてず、安全を優先しましょう。';el.style.color=correct?'#176b5b':'#9a4b00'}
+function doSearch(e){e.preventDefault();const q=document.getElementById('searchTerm').value.trim();if(!q)return;window.open('https://www.google.com/search?q='+encodeURIComponent(q),'_blank','noopener')}
+function showCart(){document.getElementById('cartFeedback').textContent='カートに入りました（練習のみ）。注文は確定していません。合計金額や送料を確認する練習ができました。'}
+</script>
+</body>
+</html>
